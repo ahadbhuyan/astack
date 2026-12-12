@@ -1,0 +1,33 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+service_account.json
+*.pem
+*.key
+
+# Python
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated and private output
+.tmp/
+output/
+*.log
+purchases.csv
+leads*.csv
+!*.example.csv
+
+# OS
+.DS_Store
+
+# Outreach working files (they hold real people's addresses)
+outreach.csv
+emails.json
+send_queue.html

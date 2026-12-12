@@ -1,0 +1,4 @@
+date,task,item,id,price,status
+2026-12-01,phone cable,"Example USB-C Cable 2m, braided",B0EXAMPLE1,8.99,bought
+2026-12-01,desk lamp,Example Desk Lamp [example-shop.nl],lamp-1,24.99,in_cart
+2026-12-03,notebook,Example A5 Notebook,B0EXAMPLE2,6.50,skipped

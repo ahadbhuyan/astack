@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# astack setup: copy the skills in ./skills into ~/.claude/skills so Claude Code finds them.
+# Never overwrites a skill you already have unless you pass --force (and even then it keeps a backup).
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+astack setup: install astack skills for Claude Code
+
+Usage: ./setup [--dry-run] [--force] [--only <skill>]
+
+  --dry-run       show what would be installed, change nothing
+  --force         replace an existing skill of the same name (the old one is kept as <name>.bak-<date>)
+  --only <skill>  install one skill, e.g. --only cold-email
+EOF
+}
+
+DRY=0; FORCE=0; ONLY=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --dry-run) DRY=1 ;;
+    --force) FORCE=1 ;;
+    --only) ONLY="${2:?--only needs a skill name}"; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown option: $1"; usage; exit 2 ;;
+  esac
+  shift
+done
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
+mkdir -p "$DEST"
+
+found=0
+for dir in "$HERE"/skills/*/; do
+  [ -f "$dir/SKILL.md" ] || continue
+  name="$(basename "$dir")"
+  [ -n "$ONLY" ] && [ "$name" != "$ONLY" ] && continue
+  found=1
+  target="$DEST/$name"
+  if [ -e "$target" ] && [ "$FORCE" -eq 0 ]; then
+    echo "skip   $name (already in $DEST; use --force to replace it)"
+    continue
+  fi
+  if [ "$DRY" -eq 1 ]; then
+    echo "would install  $name -> $target"
+    continue
+  fi
+  if [ -e "$target" ]; then
+    backup="$target.bak-$(date +%Y%m%d%H%M%S)"
+    mv "$target" "$backup"
+    echo "backup $name -> $backup"
+  fi
+  cp -R "$dir" "$target"
+  [ -f "$target/.env.example" ] && echo "       $name needs API keys: see the setup section of its SKILL.md"
+  echo "ok     $name"
+done
+
+if [ "$found" -eq 0 ]; then
+  echo "No skills found${ONLY:+ named $ONLY} in $HERE/skills."
+  exit 1
+fi
+echo "Done. Restart Claude Code, then type / to see the skills."

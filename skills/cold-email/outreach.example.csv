@@ -1,0 +1,4 @@
+name,email,contact_src,niche,status,date_contacted,follow_up_1,follow_up_2,reply,notes
+Example Podcast,hello@example-podcast.com,YouTube About page,podcast,contacted,2026-12-01,2026-12-04,,,"Sent a 45-second sample from their latest episode"
+Example Tech Reviews,team@example-tech.com,video descriptions (repeated),tech,replied,2026-12-01,,,2026-12-03,"Asked for prices"
+Example Shop,support@example-shop.com,example-shop.com/pages/contact,shop,declined,2026-12-01,,,2026-12-02,"Support inbox only: do not email again"
