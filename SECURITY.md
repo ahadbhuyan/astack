@@ -1,6 +1,6 @@
 # Security
 
-astack skills act inside your own accounts (Gmail, Google Drive, your browser, shop carts). So they are built to stop short of anything you can't undo.
+astack skills act inside your own accounts (Gmail, Google Drive, your browser). So they are built to stop short of anything you can't undo.
 
 ## What astack skills never do
 - Press Send, Buy, Place order, Pay or File. You press them.

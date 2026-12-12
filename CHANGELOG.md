@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-13
+- `buy` moved to its own repo, [shop-agent](https://github.com/ahadbhuyan/shop-agent), so astack stays focused on freelance work: find leads, reach out, deliver. astack now has 3 skills and 51 offline tests.
+
 ## Unreleased: v0.1
 - ETHOS: the 8 operator rules every skill follows.
 - SECURITY: what astack skills never do.

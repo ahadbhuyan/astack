@@ -1,6 +1,6 @@
 # astack
 
-astack turns Claude Code into the back office of a one-person business. It finds clients, writes the outreach, delivers the work, buys what you need, and keeps the records. The agent does the searching, scoring, drafting and checking. You press every button that matters: Send, Share, Buy.
+astack turns Claude Code into the back office of a one-person business. It finds clients, writes the outreach, and delivers the work. The agent does the searching, scoring, drafting and checking. You press every button that matters: Send and Share.
 
 I'm Ahad Bhuyan. I build AI-agent workflows with Claude Code, and I use them to run my own freelance work. I don't have an engineering background: I learned by building, breaking things on real tasks, and writing down every fix. This repo is that work, cleaned up so you can use it. The rules behind it are in [ETHOS.md](ETHOS.md), and what broke along the way is in [docs/](docs/).
 
@@ -19,7 +19,7 @@ Stop there. You'll know if this is for you.
 
 ## Install: about a minute
 
-**Needs:** [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [Git](https://git-scm.com/), and Python 3.9+ (the one that ships with macOS works). Some skills drive your own signed-in browser: `drive-share` uses [gstack](https://github.com/garrytan/gstack)'s browser, and `buy` uses [Aside](https://aside.com).
+**Needs:** [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [Git](https://git-scm.com/), and Python 3.9+ (the one that ships with macOS works). `drive-share` drives your own signed-in browser through [gstack](https://github.com/garrytan/gstack)'s browser.
 
 Open Claude Code and paste this:
 
@@ -84,7 +84,8 @@ astack is a process, not a pile of scripts. The skills follow the order a freela
 | [`find-leads`](skills/find-leads/SKILL.md) | You need clients | Searches YouTube for active creators in your niche. Scores each 0-100 on size, reachability, need and budget, with the evidence and a pitch angle. Claude reviews the shortlist. Exports to CSV or Google Sheets. Never contacts anyone. |
 | [`cold-email`](skills/cold-email/SKILL.md) | You have leads to email | Finds contact addresses a business publishes (and checks they can receive mail). Writes honest emails with your postal address and an opt-out. Turns them into Gmail compose links and a send queue. You press Send. Then it verifies what went out and runs day-3 and day-7 follow-ups. |
 | [`drive-share`](skills/drive-share/SKILL.md) | You're delivering files | Uploads files and folders to Google Drive through your own signed-in browser, with no API key. You share. Then it opens every link as a stranger would, so a client never hits "request access". |
-| [`buy`](skills/buy/SKILL.md) | You need to buy something | A shopping agent that never pays. It compares Amazon and other shops on total price, delivery and ratings, and checks unknown shops for fake-shop signs. It adds only the item you picked, re-checking the price at the click, and logs it. You press Buy. Works with any Amazon store; fully tested in the Netherlands ([where it works](skills/buy/SKILL.md#where-it-works)). |
+
+Looking for the shopping skill? `buy` now lives in its own repo: [shop-agent](https://github.com/ahadbhuyan/shop-agent), a shopping agent that never pays.
 
 Coming next: `freelance-admin` (hours, invoices, expenses) with made-up example data.
 
@@ -110,17 +111,15 @@ Every skill has a story: the problem, what I built, what broke, and what I learn
 - [find-leads](docs/find-leads.md): 1,427 channels searched → 100 leads, and why YouTube's language tags can't be trusted
 - [cold-email](docs/cold-email.md): what 16 emails and one "no" taught me about outreach
 - [drive-share](docs/drive-share.md): getting past a native file picker, and why sharing stays manual
-- [buy](docs/buy.md): putting the guardrail where the money is
 
 ## Tests
 
-Each skill ships offline tests, with no API calls, browser or network: 69 in total.
+Each skill ships offline tests, with no API calls, browser or network: 51 in total.
 
 ```bash
 cd ~/astack/skills/find-leads && FIND_LEADS_DIR=$(mktemp -d) python3 -m unittest discover -s scripts -p "test_*.py"
 cd ~/astack/skills/cold-email && python3 -m unittest discover -s scripts -p "test_*.py"
 cd ~/astack/skills/drive-share && python3 -m unittest discover -s scripts -p "test_*.py"
-cd ~/astack/skills/buy && python3 -m unittest discover -s scripts -p "test_*.py"
 ```
 
 `find-leads` needs its packages first: `pip install -r skills/find-leads/requirements.txt`.
